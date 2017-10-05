@@ -28,5 +28,9 @@ Since there is no generic way in Java to detect the mapping from the physical ha
 
 For Linux, this command is used:  
 `find /dev/snd/by-path -type l -printf "%f --> %l\n"`
-Example output:
+
+Example output:  
 `pci-0000:00:1f.3 --> ../controlC0`
+TODO: include output with USB sound cards connected
+
+After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration.
