@@ -1,6 +1,6 @@
 # Hardware
 
-A very important factor in this project is of course the soundcard hardware. The actual speaker hardware is also important for getting a nice sound, but not something this library is concerned with. Various tests have been done to see what the hardware is capable of and how it behaves while being used by this library. This page will list the findings of those tests and details about how certain problems have been solved. If you are looking for information on how to set the system up, read [[Setup|Setup]].
+A very important factor in Immerse is of course the soundcard hardware. The actual speaker hardware is also important for getting a nice sound, but not something Immerse is directly concerned with. Various tests have been done to see what the hardware is capable of and how it behaves while being used by Immerse. This page will list the findings of those tests and details about how certain problems have been solved. If you are looking for information on how to set up Immerse, read [[Setup|Setup]].
 
 ## Tests
 
@@ -18,6 +18,15 @@ TODO: write about test and conclusions
 
 ## Problems to be solved
 
-### USB soundcard mapping is not consistent over reboots
+### USB sound card mapping is not consistent over reboots
 
-TODO: write about problem & solution
+A big task in Immerse setup is to configure all sound cards and speakers. And once you are done you do not want to have to adjust it every time after a reboot. But when using USB sound cards of the same brand and type that is a big risk, cause there is no way to identify them uniquely. At a certain moment in time, you can use the mapping order in the OS, but this can change between reboots. For a while there seemed to be no proper solution to this then to hope that every sound card has a different name or description when listing them, so you can identify each uniquely. But that cannot hold forever, since it makes sense to buy a few of the same, cheap USB sounds cards in a batch and use those together. Furthermore, manufacturers mostly do not bother to put a serial number in those cheap products, so we are stuck with multiple fully identical pieces of hardware and an unpredictable OS mapping order.
+
+Luckily there is one thing that can be used as an identifier that survives reboots: the physical hardware connection. For instance for USB, this is the hub and port where the card is plugged in to your computer. Every hub and every port within a hub has an index that is defined on the hardware level and is always the same. So as long as you do not physically swap 2 identical USB sound cards between reboots, Immerse will be able to identify the previous sound cards to speaker configuration reliably.
+
+Since there is no generic way in Java to detect the mapping from the physical hardware connection to the actual sound card, Immerse uses an OS specific solution. At the time of writing this is only supported for a Linux based OS. Immerse will execute a shell command to get the mapping information from the OS.
+
+For Linux, this command is used:  
+`find /dev/snd/by-path -type l -printf "%f --> %l\n"`
+Example output:
+`pci-0000:00:1f.3 --> ../controlC0`
