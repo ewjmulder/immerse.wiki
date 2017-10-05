@@ -34,3 +34,6 @@ Example output:
 TODO: include output with USB sound cards connected
 
 After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration.
+
+Another handy command to get even more information on the hardware connection is:  
+`udevadm info -a -n /dev/snd/controlC0`
