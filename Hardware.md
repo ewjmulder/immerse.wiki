@@ -24,9 +24,9 @@ A big task in Immerse setup is to configure all sound cards and speakers. And on
 
 Luckily there is one thing that can be used as an identifier that survives reboots: the physical hardware connection. For instance for USB, this is the hub and port where the card is plugged in to your computer. Every hub and every port within a hub has an index that is defined on the hardware level and is always the same. So as long as you do not physically swap 2 identical USB sound cards between reboots, Immerse will be able to identify the previous sound cards to speaker configuration reliably.
 
-Since there is no generic way in Java to detect the mapping from the physical hardware connection to the actual sound card, Immerse uses an OS specific solution. At the time of writing this is only supported for a Linux based OS. Immerse will execute a shell command to get the mapping information from the OS.
+Since there is no generic way in Java to detect the mapping from the physical hardware connection to the actual sound card (*), Immerse uses an OS specific solution. At the time of writing this is only supported for a Linux based OS. Immerse will execute a shell command to get the mapping information from the OS.
 
-For Linux, this command is used:  
+For Linux, this command is used (**):  
 `find /dev/snd/by-path -type l -printf "%f --> %l\n"`
 
 Example output:  
@@ -35,5 +35,6 @@ TODO: include output with USB sound cards connected
 
 After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration.
 
-Another handy command to get even more information on the hardware connection is:  
-`udevadm info -a -n /dev/snd/controlC0`
+(*): There is a nice USB library for Java called [usb4java](http://usb4java.org/). But it can only show generic USB related information (including hub and port) but not the mapping to a sound card device it may represent. That information seems to be only available in the OS itself. But if anyone knows a generic way in Java to solve this, please contact me.
+(**): Another handy command to get even more information on the hardware connection is:  
+`udevadm info -a -n /dev/snd/controlC0`  
