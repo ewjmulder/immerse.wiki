@@ -35,6 +35,6 @@ TODO: include output with USB sound cards connected
 
 After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration.
 
-(*): There is a nice USB library for Java called [usb4java](http://usb4java.org/). But it can only show generic USB related information (including hub and port) but not the mapping to a sound card device it may represent. That information seems to be only available in the OS itself. But if anyone knows a generic way in Java to solve this, please contact me.
+(*): There is a nice USB library for Java called [usb4java](http://usb4java.org/). But it can only show generic USB related information (including hub and port) but not the mapping to a sound card device it may represent. That information seems to be only available in the OS itself. But if anyone knows a generic way in Java to solve this, please contact me.  
 (**): Another handy command to get even more information on the hardware connection is:  
 `udevadm info -a -n /dev/snd/controlC0`  
