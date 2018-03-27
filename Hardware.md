@@ -30,10 +30,14 @@ For Linux, this command is used (**):
 `find /dev/snd/by-path -type l -printf "%f --> %l\n"`
 
 Example output:  
-`pci-0000:00:1f.3 --> ../controlC0`
-TODO: include output with USB sound cards connected
+```
+pci-0000:00:14.0-usb-0:5:1.0 --> ../controlC2
+pci-0000:00:14.0-usb-0:1:1.0 --> ../controlC3
+pci-0000:01:00.1 --> ../controlC1
+pci-0000:00:1f.3 --> ../controlC0
+```
 
-After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration.
+After parsing the output we can use the hardware connection point on the left to find the sound card order index on the right and use that to rebuild the Immerse surround sound model according to the saved configuration. The sound card index can be matched against the mixer name, that will always contain `plughw:X,0`. For instance `plughw:2,0` is a sound card with index 2 and in the example above is plugged into USB port 5.
 
 (*): There is a nice USB library for Java called [usb4java](http://usb4java.org/). But it can only show generic USB related information (including hub and port) but not the mapping to a sound card device it may represent. That information seems to be only available in the OS itself. But if anyone knows a generic way in Java to solve this, please contact me.  
 (**): Another handy command to get even more information on the hardware connection is:  
